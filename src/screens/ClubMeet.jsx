@@ -8,6 +8,9 @@ const isInscriptionOpen = (available) => {
   return availableDate > now;
 };
 
+// Tope de equipos de posta por club y prueba (A, B y C) — mismo valor que valida la API
+const MAX_RELAY_TEAMS_PER_EVENT = 3;
+
 // Convierte time (HH:MM, HH:MM:SS o ISO) a minutos desde medianoche para ordenar
 const parseTimeToMinutes = (time) => {
   if (time == null || time === "") return 0;
@@ -568,11 +571,11 @@ function ClubMeet() {
                 </div>
               )}
 
-              {/* Relay events disponibles (hasta 2 equipos por prueba) */}
-              {relayEvents?.filter(e => (e.team_count ?? 0) < 2).length > 0 && (
+              {/* Relay events disponibles (hasta MAX_RELAY_TEAMS_PER_EVENT equipos por prueba) */}
+              {relayEvents?.filter(e => (e.team_count ?? 0) < MAX_RELAY_TEAMS_PER_EVENT).length > 0 && (
                 <div id="availableRelays">
                   <p className="relaySubtitle">Pruebas disponibles</p>
-                  {relayEvents.filter(e => (e.team_count ?? 0) < 2).map(event => (
+                  {relayEvents.filter(e => (e.team_count ?? 0) < MAX_RELAY_TEAMS_PER_EVENT).map(event => (
                     <div key={event.id} className="relayEventCard">
                       <div className="relayEventInfo">
                         <p className="relayEventTime">{timeGetter(event.time)}</p>
@@ -588,7 +591,7 @@ function ClubMeet() {
                 </div>
               )}
 
-              {relayEvents?.filter(e => (e.team_count ?? 0) < 2).length === 0 && !clubRelayInscriptions?.length && (
+              {relayEvents?.filter(e => (e.team_count ?? 0) < MAX_RELAY_TEAMS_PER_EVENT).length === 0 && !clubRelayInscriptions?.length && (
                 <p className="emptyMessage">No hay pruebas de relevos disponibles</p>
               )}
             </div>
